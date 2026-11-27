@@ -49,7 +49,8 @@ const ImageWrapper = p.paper ? 'a' : 'div';
       <h3>{p.paper ? <a href={p.paper}>{p.title}</a> : p.title}</h3>
       <p class="publication-authors">{p.authors.join(', ')}</p>
       <p class="publication-venue">
-        {p.venue}, {p.year}
+        {p.venue}
+        {p.venue.includes(String(p.year)) ? '' : `, ${p.year}`}
         {p.status === 'editorial' ? ' (Editorial)' : ''}
         {p.status === 'template' ? ' (Template)' : ''}
       </p>
@@ -65,6 +66,16 @@ const ImageWrapper = p.paper ? 'a' : 'div';
               <ResourceIcon name="paper" /> Paper
             </span>
           )
+        )}
+        {p.pdf && (
+          <a href={p.pdf}>
+            <ResourceIcon name="paper" /> PDF
+          </a>
+        )}
+        {p.supplement && (
+          <a href={p.supplement}>
+            <ResourceIcon name="video" /> Supplement
+          </a>
         )}
         {p.status === 'template' && !p.video && (
           <span class="publication-link-placeholder" aria-disabled="true">

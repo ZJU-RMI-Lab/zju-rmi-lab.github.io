@@ -2,7 +2,7 @@
 
 浙江大学机器人与机器智能实验室网站，使用 Astro 构建为静态网页。
 
-当前版本：Research 和 Publications 共用3条明确标注的示例论文；Home、People、Media沿用现有展示。正式论文版已单独备份，不包含在此模板仓库的历史中。
+Research 和 Publications 共用论文目录，按发表日期倒序展示。
 
 ## 本地运行
 
@@ -32,15 +32,15 @@ npm test
 - `src/components/PublicationEntry.astro`：两个论文页面共用的排版与Cite组件。
 - `src/styles/global.css`：字体、颜色、间距及响应式样式。
 
-## 替换示例论文
+## 维护论文目录
 
-把`status: 'template'`改成`published`、`accepted`或`preprint`，填写真实题名、作者、统一的会议/期刊名、简介和BibTeX。模板中的日期和作者只是排版示例，不表示实验室成果。
+状态可填`published`、`accepted`或`preprint`，填写真实题名、作者、统一的会议/期刊名、简介和BibTeX。
 
 `date`用于排序，采用有来源依据的发表日期或arXiv首次公开日期；`year`保留正式题录年份。不要用平台收录日、文件下载日或预印本修订日代替首次公开日期。只有月份时保留`YYYY-MM`精度。
 
-每篇论文最多归入一个`topics`，可取`locomotion`、`navigation`、`manipulation`、`whole-body`、`control`。空数组表示仅在Publications显示。图片放在`public/images/`，填写真实`imageWidth`和`imageHeight`。`paper`、`video`、`code`、`project`为可选链接，尚未确定时省略；示例中的灰色资源标签不可点击。
+每篇论文最多归入一个`topics`，可取`locomotion`、`navigation`、`manipulation`、`whole-body`、`control`。空数组表示仅在Publications显示。图片放在`public/images/`，填写真实`imageWidth`和`imageHeight`。`paper`、`pdf`、`video`、`supplement`、`code`、`project`为可选链接，尚未确定时省略；示例中的灰色资源标签不可点击。
 
-添加真实论文后，把Publications页面的示例说明改为正式介绍。People中的示例成员也应替换后再作为正式人员名单使用。
+People中的示例成员也应替换后再作为正式人员名单使用。
 
 ## GitHub Pages
 
