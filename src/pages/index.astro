@@ -13,16 +13,18 @@ import { withBase } from '../lib/paths';
     <section class="lab-introduction" aria-label="About the lab">
       <h1>{site.name}</h1>
       <p>
-        We are a robotics research group in the {site.school} at {site.university}, led by{' '}
+        We are the {site.name} in the {site.school} at {site.university}, led by Professors{' '}
         <a href={withBase('/people/')}>Qiuguo Zhu</a> and <a href={withBase('/people/')}>Jun Wu</a>.
-      </p>
-      <p>
-        Our research brings together robot perception, learning, and control, with a focus on legged
-        locomotion and autonomous navigation. We develop and test these methods on physical robots.
-      </p>
-      <p>
-        Read about our <a href={withBase('/research/')}>research</a> or browse our{' '}
-        <a href={withBase('/publications/')}>publications</a>.
+        Our goal is to build robots that perceive and understand their surroundings, learn physical
+        skills for agile movement and interaction, and act reliably in complex, unstructured
+        environments. We bring together perception, learning, planning, and control to advance
+        perceptive locomotion, autonomous navigation and exploration, vision-language-action models
+        for manipulation, humanoid whole-body control, and robust locomotion and adaptation. Across
+        these directions, we develop methods that connect sensory information and task objectives
+        with coordinated physical actions, enabling robots to respond to uncertainty, disturbances,
+        and changing conditions. Our long-term goal is to create autonomous robots that transfer
+        skills across tasks and environments, coordinate mobility and manipulation, and carry out
+        useful work alongside people in the real world.
       </p>
     </section>
     <section class="news-section" aria-labelledby="news-heading">
@@ -31,7 +33,13 @@ import { withBase } from '../lib/paths';
         {news.map((item) => (
           <li>
             <time datetime={item.date}>{item.displayDate}</time>
-            <a href={item.href}>{item.text}</a>
+            <a href={withBase(item.href)}>
+              {item.beforeName}
+              <strong>{item.name}</strong>
+              {item.afterName}
+              {item.venue && <em>{item.venue}</em>}
+              {item.afterVenue}
+            </a>
           </li>
         ))}
       </ul>

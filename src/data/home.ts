@@ -1,7 +1,9 @@
+import { publications } from './publications.ts';
+
 // Set mode to 'photos' to compare the previous still-photo cover.
 export const homeCover = {
   mode: 'video' as 'video' | 'photos',
-  mission: 'Learning and control for robots in the real world.',
+  mission: 'Learning and control for robots that move, adapt, and interact.',
   clips: [
     {
       src: '/videos/ssr-stairs.mp4',
@@ -38,24 +40,83 @@ export const photos = [
   },
 ];
 
-// Dates refer to the preprint update or publication, not an acceptance announcement.
-export const news = [
+// Dates describe the news event: acceptance, paper release, or journal issue.
+// SSR follows CReF in August; PUMA was accepted on June 25, after GUIDE
+// appeared on June 9. LF2WB is a March release; START is the February issue.
+const announcements = [
   {
-    date: '2026-11',
-    displayDate: 'Nov 2026',
-    text: 'An updated SSR preprint is available.',
-    href: 'https://ssr-humanoid.github.io/',
+    date: '2026-08',
+    displayDate: 'Aug 2026',
+    publicationId: 'ssr',
+    venue: 'Conference on Robot Learning (CoRL) 2026',
+    name: 'SSR',
+    beforeName: '',
+    afterName: ' has been accepted to the ',
+    afterVenue:
+      ', advancing visually guided humanoid traversal across challenging real-world terrain.',
+  },
+  {
+    date: '2026-08',
+    displayDate: 'Aug 2026',
+    publicationId: 'cref',
+    venue: 'IEEE Robotics and Automation Letters (RA-L)',
+    name: 'CReF',
+    beforeName: '',
+    afterName: ' is published in ',
+    afterVenue:
+      ', combining depth perception and proprioception for humanoid locomotion over complex terrain.',
+  },
+  {
+    date: '2026-06',
+    displayDate: 'Jun 2026',
+    publicationId: 'puma',
+    venue: 'IEEE Robotics and Automation Letters (RA-L)',
+    name: 'PUMA',
+    beforeName: '',
+    afterName: ' has been accepted to ',
+    afterVenue:
+      ', using visual foothold priors to enable agile quadruped parkour across complex terrain.',
+  },
+  {
+    date: '2026-06',
+    displayDate: 'Jun 2026',
+    publicationId: 'guide',
+    venue: '',
+    name: 'GUIDE',
+    beforeName: 'We introduce ',
+    afterName:
+      ', a new preprint on legged navigation that maintains directional awareness from onboard sensing after receiving the goal only once.',
+    afterVenue: '',
+  },
+  {
+    date: '2026-03',
+    displayDate: 'Mar 2026',
+    publicationId: 'look-forward-walk-backward',
+    venue: 'IEEE International Conference on Robotics and Automation (ICRA) 2026',
+    name: 'LF2WB',
+    beforeName: 'Our ',
+    afterName: ' paper, accepted to the ',
+    afterVenue:
+      ', is now available, using terrain memory to enable backward locomotion with forward-facing vision.',
   },
   {
     date: '2026-02',
     displayDate: 'Feb 2026',
-    text: 'START is published in IEEE Robotics and Automation Letters.',
-    href: 'https://arxiv.org/abs/2512.13153',
-  },
-  {
-    date: '2025',
-    displayDate: '2025',
-    text: 'MOVE is published at ICRA 2025.',
-    href: 'https://arxiv.org/abs/2412.03353',
+    publicationId: 'start',
+    venue: 'IEEE Robotics and Automation Letters (RA-L)',
+    name: 'START',
+    beforeName: '',
+    afterName: ' appears in the February issue of ',
+    afterVenue:
+      ', using terrain reconstruction to enable precise locomotion across sparse footholds.',
   },
 ];
+
+// Until a real paper replaces the templates, link to Publications without a missing anchor.
+const publicationIds = new Set(publications.map((paper) => paper.id));
+export const news = announcements.map((item) => ({
+  ...item,
+  href: publicationIds.has(item.publicationId)
+    ? `/publications/#${item.publicationId}`
+    : '/publications/',
+}));

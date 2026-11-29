@@ -84,8 +84,14 @@ test('research references resolve and independent media links are valid', () => 
   assert.equal(ids.size, publications.length, 'Duplicate publication IDs');
   for (const area of research)
     for (const id of area.publications) assert.ok(ids.has(id), `${area.id}: ${id}`);
-  for (const entry of [...news, ...homeCover.clips])
-    assert.equal(new URL(entry.href).protocol, 'https:');
+  for (const entry of news) {
+    const target = new URL(entry.href, origin);
+    assert.equal(target.origin, origin);
+    assert.equal(target.pathname, '/publications/');
+    if (ids.has(entry.publicationId)) assert.equal(target.hash, `#${entry.publicationId}`);
+    else assert.equal(target.hash, '', 'Do not link to a paper that has not been added yet');
+  }
+  for (const entry of homeCover.clips) assert.equal(new URL(entry.href).protocol, 'https:');
   for (const entry of media) assert.equal(new URL(entry.paper).protocol, 'https:');
   for (const p of publications) {
     for (const topic of p.topics) assert.ok(topics.has(topic), topic);

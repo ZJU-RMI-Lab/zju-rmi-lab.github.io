@@ -5,7 +5,7 @@ export const faculty: Person[] = [
   {
     name: 'Qiuguo Zhu (朱秋国)',
     role: 'Professor, Zhejiang University',
-    bio: 'Qiuguo Zhu is a professor in the College of Control Science and Engineering at Zhejiang University. His research focuses on legged robotics and learning and control for intelligent robots.',
+    bio: 'Qiuguo Zhu is a Professor in the College of Control Science and Engineering at Zhejiang University. His research focuses on legged robotics and learning and control for intelligent robots, spanning humanoid and quadrupedal systems with an emphasis on locomotion and perception in complex environments.',
     image: '/images/people/zhuqiuguo.jpg',
     imageCrop: { x: 0, y: 0, size: 531, width: 531, height: 711 },
     links: [
@@ -20,7 +20,7 @@ export const faculty: Person[] = [
   {
     name: 'Jun Wu (吴俊)',
     role: 'Professor, Zhejiang University',
-    bio: 'Jun Wu is a professor in the College of Control Science and Engineering at Zhejiang University. His research interests include humanoid robot planning and control, multi-agent systems, and networked control.',
+    bio: 'Jun Wu is a Professor in the College of Control Science and Engineering at Zhejiang University. His research focuses on planning and control for humanoid robots, multi-agent systems, and networked control, with applications to robot motion and coordinated autonomy.',
     image: '/images/people/wujun.jpg',
     imageCrop: { x: 0, y: 0, size: 531, width: 531, height: 711 },
     links: [

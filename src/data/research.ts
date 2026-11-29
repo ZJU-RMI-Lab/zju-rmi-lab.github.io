@@ -5,38 +5,38 @@ import { publications } from './publications.ts';
 const areas: Omit<ResearchArea, 'publications'>[] = [
   {
     id: 'locomotion',
-    title: 'Perceptive locomotion',
-    shortTitle: 'Perceptive locomotion',
+    title: 'Perceptive Locomotion',
+    shortTitle: 'Perceptive Locomotion',
     description:
-      'Visual perception and terrain representations for legged robots traversing uneven ground, sparse footholds, and obstacles.',
+      'We integrate onboard perception with learning-based control to enable agile, robust legged locomotion in complex, unstructured environments.',
   },
   {
     id: 'navigation',
-    title: 'Autonomous navigation',
-    shortTitle: 'Navigation',
+    title: 'Autonomous Navigation & Exploration',
+    shortTitle: 'Navigation & Exploration',
     description:
-      'Spatial representations, localization, planning, and multi-robot exploration for autonomous navigation.',
+      'We develop spatial representations, planning methods, and learned policies for goal-directed navigation and coordinated exploration in unknown environments.',
   },
   {
     id: 'manipulation',
-    title: 'Vision-language-action for manipulation',
+    title: 'Vision-Language-Action for Manipulation',
     shortTitle: 'VLA manipulation',
     description:
-      'Connecting visual observations and language instructions to robot actions for generalizable manipulation.',
+      'We develop vision-language-action models that connect visual understanding and language instructions with robot actions for generalizable manipulation across objects, tasks, and environments.',
   },
   {
     id: 'whole-body',
-    title: 'Humanoid whole-body control',
+    title: 'Humanoid Whole-Body Control',
     shortTitle: 'Whole-body control',
     description:
-      'Coordinating balance, posture, and multi-limb motion for whole-body humanoid skills and interaction.',
+      'We develop whole-body control methods that coordinate the legs, torso, and arms for balanced, agile humanoid motion and physical interaction.',
   },
   {
     id: 'control',
-    title: 'Robust locomotion & adaptation',
+    title: 'Robust Locomotion & Adaptation',
     shortTitle: 'Locomotion & adaptation',
     description:
-      'Reinforcement learning, state estimation, and adaptation for robust and efficient legged locomotion from proprioceptive feedback.',
+      'We develop learning-based controllers that use proprioception and state estimation to achieve stable, efficient locomotion and adapt to disturbances and changing dynamics.',
   },
 ];
 
