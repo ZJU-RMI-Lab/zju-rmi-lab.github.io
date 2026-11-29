@@ -65,7 +65,7 @@ export const peopleGroups: PeopleGroup[] = [
         year: 2025,
         interests: 'Reinforcement Learning, Humanoid',
         image: '/images/people/wangqianshi.jpg',
-        imageCrop: { x: 1400, y: 1200, size: 1400, width: 5568, height: 3712 },
+        imageCrop: { x: 1260, y: 1060, size: 1680, width: 5568, height: 3712 },
         links: links('wang1qian2shi3@163.com'),
       },
       {
@@ -73,7 +73,7 @@ export const peopleGroups: PeopleGroup[] = [
         year: 2024,
         interests: 'Humanoid & legged robot learning, perceptive locomotion, whole-body control',
         image: '/images/people/yuruiqi.jpg',
-        imageCrop: { x: 900, y: 1660, size: 800, width: 2212, height: 3930 },
+        imageCrop: { x: 820, y: 1580, size: 960, width: 2212, height: 3930 },
         links: links(
           'yrq@zju.edu.cn',
           'https://scholar.google.com.tw/citations?user=Tp8vRJUAAAAJ&hl=zh-CN&oi=ao',

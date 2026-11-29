@@ -4,9 +4,9 @@
 
 ## 首页
 
-- SSR项目：https://ssr-humanoid.github.io/ 。首页的SSR照片、poster和视频来自该官方项目页。
-- 本地封面MP4为公开演示片段的短版，原素材路径位于该项目的`static/videos/`；仅做长度和尺寸处理。
-- 视频封面布局参考 https://crl.ethz.ch/index.html ，没有使用其图片或视频。
+- 玉泉校区照片：用户于 2026-11-29 提供，来源为知乎 @安静，原文件名为 `v2-bbcd9dcdebb4a08a6c25365075c95ea3_r.jpg`。根据用户要求完成去水印编辑后，保存为 `src/assets/yuquan-campus.png`（2087 × 754）。
+- `HomeCover.astro` 在桌面端按 5:2 裁切展示，窄屏保留完整画面；Astro 在构建时生成多个尺寸的 WebP，不使用远程图片。
+- 旧 SSR 首页轮播及三个专用短视频已移除。留存的 SSR 照片来自官方项目页 https://ssr-humanoid.github.io/ 。Media 论文视频另见 `docs/MEDIA.md`。
 
 ## Media
 

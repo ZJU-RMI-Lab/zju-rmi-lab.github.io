@@ -1,44 +1,8 @@
 import { publications } from './publications.ts';
 
-// Set mode to 'photos' to compare the previous still-photo cover.
 export const homeCover = {
-  mode: 'video' as 'video' | 'photos',
   mission: 'Learning and control for robots that move, adapt, and interact.',
-  clips: [
-    {
-      src: '/videos/ssr-stairs.mp4',
-      poster: '/images/ssr-stairs_1.jpg',
-      title: 'Stair traversal',
-      href: 'https://ssr-humanoid.github.io/',
-    },
-    {
-      src: '/videos/ssr-platform.mp4',
-      poster: '/images/ssr-platform.jpg',
-      title: 'Platform traversal',
-      href: 'https://ssr-humanoid.github.io/',
-    },
-    {
-      src: '/videos/ssr-slope.mp4',
-      poster: '/images/ssr-slope.jpg',
-      title: 'Grassy slope traversal',
-      href: 'https://ssr-humanoid.github.io/',
-    },
-  ],
 };
-
-// Still-photo alternative, retained while the video cover is being reviewed.
-export const photos = [
-  {
-    image: '/images/ssr-stairs_1.jpg',
-    alt: 'A humanoid robot at the foot of a wide staircase in an SSR field experiment.',
-    href: 'https://ssr-humanoid.github.io/',
-  },
-  {
-    image: '/images/ssr-outdoor.jpg',
-    alt: 'A humanoid robot walking along an outdoor passage in an SSR field experiment.',
-    href: 'https://ssr-humanoid.github.io/',
-  },
-];
 
 // Dates describe the news event: acceptance, paper release, or journal issue.
 // SSR follows CReF in August; PUMA was accepted on June 25, after GUIDE

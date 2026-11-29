@@ -6,7 +6,7 @@ import { matchesPublication, publicationSearchText } from '../src/lib/publicatio
 import { publications } from '../src/data/publications.ts';
 import { research } from '../src/data/research.ts';
 import { media } from '../src/data/media.ts';
-import { homeCover, news } from '../src/data/home.ts';
+import { news } from '../src/data/home.ts';
 import { peopleGroups, alumniCohorts } from '../src/data/people.ts';
 import { newestPublicationFirst } from '../src/lib/publication-order.mjs';
 
@@ -91,7 +91,6 @@ test('research, news and media references resolve', () => {
     if (ids.has(entry.publicationId)) assert.equal(target.hash, `#${entry.publicationId}`);
     else assert.equal(target.hash, '', 'Do not link to a paper that has not been added yet');
   }
-  for (const entry of homeCover.clips) assert.equal(new URL(entry.href).protocol, 'https:');
   for (const entry of media) assert.ok(ids.has(entry.publication.id));
   for (const p of publications) {
     for (const topic of p.topics) assert.ok(topics.has(topic), topic);
@@ -185,20 +184,10 @@ test('publication resources remain available without JavaScript', () => {
   }
 });
 
-test('cover video sources and fallback posters resolve under the configured base path', () => {
+test('Home renders a static campus cover without requesting a video playlist', () => {
   const html = readFileSync(htmlPath(''), 'utf8');
-  if (homeCover.mode !== 'video') return;
-  const serialized = html.match(/data-clips="([^"]+)"/)?.[1];
-  assert.ok(serialized, 'Missing cover playlist');
-  const clips = JSON.parse(serialized.replaceAll('&quot;', '"').replaceAll('&amp;', '&'));
-  for (const clip of clips) {
-    for (const key of ['src', 'poster']) {
-      assert.ok(clip[key].startsWith(`${base}/`), `Missing base prefix: ${clip[key]}`);
-      const file = join(dist, clip[key].slice(base.length));
-      assert.ok(existsSync(file), `Missing cover asset: ${clip[key]}`);
-      if (key === 'src') assert.equal(readFileSync(file).subarray(4, 8).toString(), 'ftyp');
-    }
-  }
+  assert.match(html, /Yuquan campus/);
+  assert.doesNotMatch(html, /<video\b|data-clips=|ssr-stairs\.mp4/);
 });
 
 test('Research and Publications render the same complete paper records', () => {

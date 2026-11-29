@@ -26,7 +26,8 @@ npm test
 - `src/data/site.ts`：实验室名称、YouTube、GitHub及导航。
 - `src/data/publications.ts`：唯一论文数据源。Research根据每篇的`topics`自动归类，Publications按`date`倒序并分年显示。
 - `src/data/research.ts`：五个研究方向及简介。
-- `src/data/home.ts`：封面视频、照片及News；链接独立于模板论文。
+- `src/data/home.ts`：封面主旨与 News。
+- `src/assets/yuquan-campus.png`：首页校区照片；`src/components/HomeCover.astro` 控制裁切比例与主旨文字，构建时自动生成 WebP 图片。
 - `src/data/media.ts`：本地视频和封面；论文标题、发表信息、资源链接与排序自动复用 Publications。维护方法见 [docs/MEDIA.md](docs/MEDIA.md)。
 - `src/data/people.ts`：导师、学生及校友。
 - `src/components/PublicationEntry.astro`：两个论文页面共用的排版与Cite组件。
