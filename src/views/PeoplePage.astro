@@ -1,0 +1,72 @@
+---
+import type { Alumnus } from '../data/types';
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
+import Layout from '../layouts/Layout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import PersonName from '../components/PersonName.astro';
+import PersonCard from '../components/PersonCard.astro';
+import { alumni } from '../data/people';
+import { getFaculty, getPeopleGroups } from '../i18n/content';
+const faculty = getFaculty(locale);
+const peopleGroups = getPeopleGroups(locale);
+const hasAlumni = alumni.length > 0;
+function alumniDetails(person: Alumnus): string {
+  const dates =
+    person.startDate || person.endDate
+      ? `${person.startDate?.replace('-', '.') ?? '?'}–${person.endDate?.replace('-', '.') ?? '?'}`
+      : '';
+  const degree =
+    person.degree === 'phd' ? t.alumniPhd : person.degree === 'master' ? t.alumniMasters : '';
+  return [dates, degree].filter(Boolean).join(locale === 'zh' ? '，' : ', ');
+}
+---
+
+<Layout locale={locale} title={t.people}>
+  <PageHeading title={t.people} />
+  <section class="people-section" aria-labelledby="faculty-heading">
+    <h2 id="faculty-heading">{t.faculty}</h2>
+    <div class="faculty-list">
+      {faculty.map((person) => (
+        <PersonCard locale={locale} person={person} variant="faculty" />
+      ))}
+    </div>
+  </section>
+  {peopleGroups.map(
+    (group) =>
+      group.members.length > 0 && (
+        <section class="people-section" aria-labelledby={`${group.id}-heading`}>
+          <h2 id={`${group.id}-heading`}>{group.title}</h2>
+          <div class="people-grid">
+            {group.members.map((person) => (
+              <PersonCard
+                locale={locale}
+                person={person}
+                yearLabel={group.id === 'postdocs' ? 'Joined' : 'Enrolled'}
+              />
+            ))}
+          </div>
+        </section>
+      ),
+  )}
+  {hasAlumni && (
+    <section class="people-section alumni-section" id="alumni" aria-labelledby="alumni-heading">
+      <h2 id="alumni-heading">{t.alumni}</h2>
+      <ul class="alumni-list">
+        {alumni.map((person) => (
+          <li data-end-date={person.endDate}>
+            <span class="alumni-name">
+              <PersonName locale={locale} name={person.name} />
+            </span>
+            <span class="alumni-details">{alumniDetails(person)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Layout>

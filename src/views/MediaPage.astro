@@ -1,0 +1,133 @@
+---
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
+import Layout from '../layouts/Layout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import ResourceIcon from '../components/ResourceIcon.astro';
+import { site } from '../data/site';
+import { media as originalMedia } from '../data/media';
+import { getPublications } from '../i18n/content';
+import { localizedPath } from '../i18n/locales';
+const papersById = new Map(getPublications(locale).map((paper) => [paper.id, paper]));
+const media = originalMedia.map((entry) => ({
+  ...entry,
+  publication: papersById.get(entry.publication.id)!,
+}));
+import { withBase } from '../lib/paths';
+---
+
+<Layout locale={locale} title={t.media}>
+  <PageHeading title={t.media}>
+    <div class="media-channel-note">
+      <p>
+        {t.mediaBeforeChannel}
+        <a href={site.youtube}>{t.mediaChannel}</a>
+        {t.mediaAfterChannel}
+      </p>
+    </div>
+  </PageHeading>
+  <div class="media-grid">
+    {media.map(({ publication: paper, src, poster }) => (
+      <article
+        class="media-item"
+        data-media-publication={paper.id}
+        aria-labelledby={`media-${paper.id}`}
+      >
+        <div class="media-player">
+          <video
+            class="media-video"
+            controls
+            controlslist="nodownload"
+            playsinline
+            preload="none"
+            poster={withBase(poster)}
+            width="1280"
+            height="720"
+            aria-label={`${t.researchVideo}${paper.title}`}
+          >
+            <source src={withBase(src)} type="video/mp4" />
+            {t.videoUnsupported}
+          </video>
+          <button class="media-play" type="button" aria-label={`${t.play}${paper.title}`} hidden>
+            <span aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26">
+                <path d="m8 5 11 7-11 7Z" fill="currentColor" />
+              </svg>
+            </span>
+          </button>
+        </div>
+        <div class="media-meta">
+          <h2 lang="en" id={`media-${paper.id}`}>
+            <a href={withBase(localizedPath(`/publications/#${paper.id}`, locale))}>
+              {paper.title}
+            </a>
+          </h2>
+          <p class="publication-venue" lang="en">
+            {paper.venue}
+            {paper.venue.includes(String(paper.year)) ? '' : `, ${paper.year}`}
+          </p>
+          <div class="publication-links">
+            {paper.paper && (
+              <a href={paper.paper}>
+                <ResourceIcon name="paper" />
+                {t.paper}
+              </a>
+            )}
+            {paper.pdf && (
+              <a href={paper.pdf}>
+                <ResourceIcon name="paper" />
+                {t.pdf}
+              </a>
+            )}
+            {paper.project && (
+              <a href={paper.project}>
+                <ResourceIcon name="website" />
+                {t.project}
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>
+<script>
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('.media-video')];
+  videos.forEach((video) => {
+    const playButton = video.parentElement?.querySelector<HTMLButtonElement>('.media-play');
+    const showControls = () => {
+      video.controls = true;
+      video.tabIndex = 0;
+      if (playButton) playButton.hidden = true;
+    };
+    if (playButton) {
+      // A clean poster until playback; native controls remain the no-JavaScript fallback.
+      video.controls = false;
+      video.tabIndex = -1;
+      playButton.hidden = false;
+      playButton.addEventListener('click', async () => {
+        showControls();
+        video.focus();
+        try {
+          await video.play();
+        } catch {
+          // Keep the native play button available if the browser rejects playback.
+          showControls();
+        }
+      });
+    }
+    // Remove the browser's context-menu download entry; this is a UI setting, not DRM.
+    video.addEventListener('contextmenu', (event) => event.preventDefault());
+    video.addEventListener('play', () => {
+      showControls();
+      videos.forEach((other) => {
+        if (other !== video) other.pause();
+      });
+    });
+  });
+</script>

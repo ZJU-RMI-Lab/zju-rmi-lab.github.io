@@ -1,0 +1,54 @@
+---
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
+import Layout from '../layouts/Layout.astro';
+import HomeCover from '../components/HomeCover.astro';
+import { getNews, getSite, getHomeIntroduction } from '../i18n/content';
+const site = getSite(locale);
+const intro = getHomeIntroduction(locale);
+import { localizedPath } from '../i18n/locales';
+const news = getNews(locale);
+import { withBase } from '../lib/paths';
+---
+
+<Layout locale={locale}>
+  <div class="home-cover">
+    <HomeCover locale={locale} />
+  </div>
+  <div class="home-content">
+    <section class="lab-introduction" aria-label={t.about}>
+      <h1>{site.name}</h1>
+      <p>
+        {intro.beforeFaculty}
+        <a href={withBase(localizedPath('/people/', locale))}>{intro.qiuguoZhu}</a>
+        {intro.facultyConjunction}
+        <a href={withBase(localizedPath('/people/', locale))}>{intro.junWu}</a>
+        {intro.afterFaculty}
+      </p>
+      <p>{intro.paragraph2}</p>
+      <p>{intro.paragraph3}</p>
+    </section>
+    <section class="news-section" aria-labelledby="news-heading">
+      <h2 id="news-heading">{t.news}</h2>
+      <ul class="news-list">
+        {news.map((item) => (
+          <li>
+            <time datetime={item.date}>{item.displayDate}</time>
+            <a href={withBase(localizedPath(item.href, locale))}>
+              {item.beforeName}
+              <strong lang="en">{item.name}</strong>
+              {item.afterName}
+              {item.venue && <em lang="en">{item.venue}</em>}
+              {item.afterVenue}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>

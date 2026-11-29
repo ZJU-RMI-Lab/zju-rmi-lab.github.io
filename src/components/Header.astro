@@ -2,29 +2,55 @@
 import LabLogo from './LabLogo.astro';
 import { navigation } from '../data/site';
 import { withBase } from '../lib/paths';
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+import type { Locale } from '../i18n/locales';
+import { languageTag, localizedPath, pagePath } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
+const currentPage = pagePath(Astro.url.pathname, import.meta.env.BASE_URL);
+const path = currentPage.replace(/\/$/, '') || '/';
+const otherLocale = locale === 'en' ? 'zh' : 'en';
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href={withBase('/')} aria-label="RMI Lab home">
-      <LabLogo class="header-lab-logo" />
+    <a class="wordmark" href={withBase(localizedPath('/', locale))} aria-label={t.homeLink}>
+      <LabLogo class="header-lab-logo" locale={locale} />
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
-      Menu
+    <button
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-open-label={t.menu}
+      data-close-label={t.close}
+      hidden
+    >
+      {t.menu}
     </button>
-    <nav id="site-nav" aria-label="Main navigation">
+    <nav id="site-nav" aria-label={t.mainNavigation}>
       {navigation.map((item) => (
         <a
-          href={withBase(item.path)}
-          aria-current={
-            path === (withBase(item.path).replace(/\/$/, '') || '/') ? 'page' : undefined
-          }
+          href={withBase(localizedPath(item.path, locale))}
+          aria-current={path === (item.path.replace(/\/$/, '') || '/') ? 'page' : undefined}
         >
-          {item.label}
+          {locale === 'zh' ? item.labelZh : item.label}
         </a>
       ))}
     </nav>
+    <a
+      class="language-switch"
+      href={withBase(localizedPath(currentPage, otherLocale))}
+      lang={languageTag[otherLocale]}
+      hreflang={languageTag[otherLocale]}
+      aria-label={t.switchLanguage}
+      title={t.switchLanguage}
+    >
+      {otherLocale === 'zh' ? '中文' : 'EN'}
+    </a>
   </div>
 </header>
 <script>
@@ -33,15 +59,17 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   if (button && nav) {
     button.hidden = false;
     nav.classList.add('enhanced');
+    const openLabel = button.dataset.openLabel ?? '';
+    const closeLabel = button.dataset.closeLabel ?? '';
     const close = () => {
       button.setAttribute('aria-expanded', 'false');
-      button.textContent = 'Menu';
+      button.textContent = openLabel;
       nav.classList.remove('open');
     };
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? 'Close' : 'Menu';
+      button.textContent = open ? closeLabel : openLabel;
       nav.classList.toggle('open', open);
     });
     document.addEventListener('keydown', (event) => {
@@ -51,5 +79,21 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       }
     });
     window.matchMedia('(min-width: 761px)').addEventListener('change', close);
+  }
+
+  const languageSwitch = document.querySelector<HTMLAnchorElement>('.language-switch');
+  if (languageSwitch) {
+    const target = new URL(languageSwitch.href);
+    const update = () => {
+      // Keep paper/topic anchors and publication filters in both directions.
+      target.search = window.location.search;
+      target.hash = window.location.hash;
+      languageSwitch.href = target.href;
+    };
+    update();
+    languageSwitch.addEventListener('click', update);
+    window.addEventListener('hashchange', update);
+    window.addEventListener('popstate', update);
+    window.addEventListener('publication-filters-change', update);
   }
 </script>

@@ -1,0 +1,59 @@
+---
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
+import Layout from '../layouts/Layout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import { getResearch, getPublications, getResearchIntroduction } from '../i18n/content';
+const intro = getResearchIntroduction(locale);
+const research = getResearch(locale);
+const publications = getPublications(locale);
+const papersById = new Map(publications.map((paper) => [paper.id, paper]));
+---
+
+<Layout locale={locale} title={t.research}>
+  <PageHeading title={t.research} compact />
+  <div class="research-introduction">
+    <p>{intro.paragraph1}</p>
+    <p>{intro.paragraph2}</p>
+    <p>{intro.paragraph3}</p>
+  </div>
+  <nav class="research-toc" aria-label={t.researchTopics}>
+    <ul>
+      {research.map((area) => (
+        <li>
+          <a class="topic-entry" href={`#${area.id}`}>
+            <h2>{area.title}</h2>
+            <p>{area.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="research-list">
+    {research.map((area) => (
+      <section class="research-topic" id={area.id} aria-labelledby={`${area.id}-heading`}>
+        <h2 id={`${area.id}-heading`}>{area.title}</h2>
+        <div class="selected-publications">
+          {area.publications.map((id) => {
+            const paper = papersById.get(id);
+            return (
+              paper && (
+                <PublicationEntry
+                  locale={locale}
+                  publication={paper}
+                  anchorId={`${area.id}-${id}`}
+                />
+              )
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>

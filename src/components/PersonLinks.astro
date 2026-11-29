@@ -1,14 +1,24 @@
 ---
+import type { Locale } from '../i18n/locales';
+import { displayName } from '../i18n/locales';
+import { messages } from '../i18n/messages';
 import type { PersonLink } from '../data/types';
 import ResourceIcon from './ResourceIcon.astro';
 interface Props {
   name: string;
+  locale?: Locale;
   links: PersonLink[];
 }
-const { name, links } = Astro.props;
+const { name: originalName, links: originalLinks, locale = 'en' } = Astro.props;
+const t = messages[locale];
+const name = displayName(originalName, locale);
+const links = originalLinks.map((link) => ({
+  ...link,
+  label: locale === 'zh' ? link.labelZh : link.label,
+}));
 ---
 
-<div class="person-links" aria-label={`Links for ${name}`}>
+<div class="person-links" aria-label={t.personLinks.replace('{name}', name)}>
   {links.map((link) =>
     link.href ? (
       <a href={link.href} aria-label={`${name}: ${link.label}`} title={link.label}>
@@ -19,8 +29,8 @@ const { name, links } = Astro.props;
         class="person-link-placeholder"
         role="img"
         aria-disabled="true"
-        aria-label={`${link.label} (sample link)`}
-        title={`${link.label} (sample link)`}
+        aria-label={`${link.label} (${t.sampleLink})`}
+        title={`${link.label} (${t.sampleLink})`}
       >
         <ResourceIcon name={link.icon} />
       </span>

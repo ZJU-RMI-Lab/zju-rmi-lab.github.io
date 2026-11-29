@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/paths';
+import { localizedPath } from '../i18n/locales';
+---
+
+<Layout locale={locale} title={t.notFoundTitle}>
+  <section class="not-found">
+    <p class="institution">404</p>
+    <h1>{t.notFoundHeading}</h1>
+    <p>{t.notFoundDescription}</p>
+    <a class="button" href={withBase(localizedPath('/', locale))}>
+      {t.backHome}
+    </a>
+  </section>
+</Layout>
+
+<script>
+  // GitHub Pages serves one global 404 file; retain Chinese for missing /zh/ URLs.
+  import { withBase } from '../lib/paths';
+  const chineseRoot = withBase('/zh/');
+  if (document.documentElement.lang === 'en' && window.location.pathname.startsWith(chineseRoot)) {
+    window.location.replace(`${chineseRoot}404/`);
+  }
+</script>

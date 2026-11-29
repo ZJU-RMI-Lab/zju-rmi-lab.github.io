@@ -1,13 +1,17 @@
 ---
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
 import type { Publication } from '../data/types';
 import { withBase } from '../lib/paths';
 import ResourceIcon from './ResourceIcon.astro';
 import { publicationSearchText } from '../lib/publication-filter.mjs';
 interface Props {
   publication: Publication;
+  locale?: Locale;
   anchorId?: string;
 }
-const { publication: p, anchorId = Astro.props.publication.id } = Astro.props;
+const { locale = 'en', publication: p, anchorId = Astro.props.publication.id } = Astro.props;
+const t = messages[locale];
 const searchable = publicationSearchText(p);
 // Prefix aliases on Research to avoid duplicate IDs across topics.
 const anchorPrefix = anchorId.slice(0, -p.id.length);
@@ -44,63 +48,65 @@ const ImageWrapper = p.paper ? 'a' : 'div';
       </ImageWrapper>
     )}
     <div class="publication-body">
-      <h3>{p.paper ? <a href={p.paper}>{p.title}</a> : p.title}</h3>
-      <p class="publication-authors">{p.authors.join(', ')}</p>
-      <p class="publication-venue">
+      <h3 lang="en">{p.paper ? <a href={p.paper}>{p.title}</a> : p.title}</h3>
+      <p class="publication-authors" lang="en">
+        {p.authors.join(', ')}
+      </p>
+      <p class="publication-venue" lang="en">
         {p.venue}
         {p.venue.includes(String(p.year)) ? '' : `, ${p.year}`}
-        {p.status === 'editorial' ? ' (Editorial)' : ''}
-        {p.status === 'template' ? ' (Template)' : ''}
+        {p.status === 'editorial' ? ` (${t.editorial})` : ''}
+        {p.status === 'template' ? ` (${t.template})` : ''}
       </p>
       <div class="publication-links">
         {p.paper ? (
           <a href={p.paper}>
             <ResourceIcon name="paper" />
-            Paper
+            {t.paper}
           </a>
         ) : (
           p.status === 'template' && (
             <span class="publication-link-placeholder" aria-disabled="true">
-              <ResourceIcon name="paper" /> Paper
+              <ResourceIcon name="paper" /> {t.paper}
             </span>
           )
         )}
         {p.pdf && (
           <a href={p.pdf}>
-            <ResourceIcon name="paper" /> PDF
+            <ResourceIcon name="paper" /> {t.pdf}
           </a>
         )}
         {p.supplement && (
           <a href={p.supplement}>
-            <ResourceIcon name="video" /> Supplement
+            <ResourceIcon name="video" /> {t.supplement}
           </a>
         )}
         {p.status === 'template' && !p.video && (
           <span class="publication-link-placeholder" aria-disabled="true">
-            <ResourceIcon name="video" /> Video
+            <ResourceIcon name="video" /> {t.video}
           </span>
         )}
         {p.status === 'template' && !p.code && (
           <span class="publication-link-placeholder" aria-disabled="true">
-            <ResourceIcon name="github" /> Code
+            <ResourceIcon name="github" /> {t.code}
           </span>
         )}
         {p.video && (
           <a href={p.video}>
             <ResourceIcon name="video" />
-            Video
+            {t.video}
           </a>
         )}
         {p.code && (
           <a href={p.code}>
             <ResourceIcon name="github" />
-            Code
+            {t.code}
           </a>
         )}
         {p.project && (
           <a href={p.project}>
             <ResourceIcon name="website" />
-            Project page
+            {t.project}
           </a>
         )}
         <button
@@ -111,7 +117,7 @@ const ImageWrapper = p.paper ? 'a' : 'div';
           hidden
         >
           <ResourceIcon name="cite" />
-          Cite
+          {t.cite}
         </button>
       </div>
       <p class="publication-summary">{p.summary}</p>
@@ -119,12 +125,18 @@ const ImageWrapper = p.paper ? 'a' : 'div';
   </div>
   <details class="citation" id={citationId}>
     <summary>
-      <ResourceIcon name="cite" /> Cite
+      <ResourceIcon name="cite" /> {t.cite}
     </summary>
     <div class="citation-content">
-      <pre><code>{p.citation}</code></pre>
-      <button type="button" class="copy-citation" hidden>
-        Copy BibTeX
+      <pre lang="en"><code>{p.citation}</code></pre>
+      <button
+        type="button"
+        class="copy-citation"
+        data-copied={t.copied}
+        data-fallback={t.copyFallback}
+        hidden
+      >
+        {t.copyCitation}
       </button>
       <span class="copy-status" role="status"></span>
     </div>
@@ -152,9 +164,9 @@ const ImageWrapper = p.paper ? 'a' : 'div';
       const status = button.parentElement?.querySelector('.copy-status');
       try {
         await navigator.clipboard.writeText(citation);
-        if (status) status.textContent = 'Copied';
+        if (status) status.textContent = button.dataset.copied ?? '';
       } catch {
-        if (status) status.textContent = 'Select the text above to copy.';
+        if (status) status.textContent = button.dataset.fallback ?? '';
       }
     });
   });

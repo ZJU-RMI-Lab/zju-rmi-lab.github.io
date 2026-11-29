@@ -1,15 +1,20 @@
 ---
+import type { Locale } from '../i18n/locales';
+import { displayName } from '../i18n/locales';
 interface Props {
   name: string;
+  locale?: Locale;
 }
-const { name } = Astro.props;
-const parts = name.match(/^(.+?)\s+(\([^)]+\))$/);
+const { name, locale = 'en' } = Astro.props;
+const parts = displayName(name, locale).match(/^(.+?)\s+(\([^)]+\))$/);
 ---
 
 {parts ? (
   <>
-    <span class="person-name-english">{parts[1]}</span>{' '}
-    <span class="person-name-chinese" lang="zh-CN">
+    <span class="person-name-primary" lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+      {parts[1]}
+    </span>{' '}
+    <span class="person-name-secondary" lang={locale === 'zh' ? 'en' : 'zh-CN'}>
       {parts[2]}
     </span>
   </>

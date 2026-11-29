@@ -8,22 +8,33 @@ import { getImage } from 'astro:assets';
 import campusImage from '../assets/yuquan-campus.png';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { getSite } from '../i18n/content';
+import type { Locale } from '../i18n/locales';
+import { languageTag, localizedPath, pagePath } from '../i18n/locales';
+import { messages } from '../i18n/messages';
 import { withBase } from '../lib/paths';
 
 interface Props {
+  locale?: Locale;
   title?: string;
   description?: string;
 }
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} — ${site.shortName}` : `${site.name} · Zhejiang University`;
+const { locale = 'en', title, description = getSite(locale).description } = Astro.props;
+const site = getSite(locale);
+const t = messages[locale];
+const pageTitle = title ? `${title} — ${site.shortName}` : `${site.name} · ${site.university}`;
 const draft = import.meta.env.PUBLIC_SITE_DRAFT !== 'false';
 const shareImage = await getImage({ src: campusImage, width: 1200, format: 'webp', quality: 90 });
+const currentPage = pagePath(Astro.url.pathname, import.meta.env.BASE_URL);
+const alternate = (language: Locale) => {
+  const path = withBase(localizedPath(currentPage, language));
+  return Astro.site ? new URL(path, Astro.site).href : path;
+};
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={languageTag[locale]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,6 +42,10 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta name="theme-color" content="#07558c" />
     {draft && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" hreflang="en" href={alternate('en')} />
+    <link rel="alternate" hreflang="zh-CN" href={alternate('zh')} />
+    <link rel="alternate" hreflang="x-default" href={alternate('en')} />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -41,12 +56,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   </head>
   <body>
     <a class="skip-link" href="#main">
-      Skip to content
+      {t.skip}
     </a>
-    <Header />
+    <Header locale={locale} />
     <main id="main" class="container">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

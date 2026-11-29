@@ -1,0 +1,132 @@
+---
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
+import Layout from '../layouts/Layout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import { getResearch, getPublications } from '../i18n/content';
+const research = getResearch(locale);
+const publications = getPublications(locale);
+import { publicationGroupYear } from '../lib/publication-order.mjs';
+const years = [...new Set(publications.map(publicationGroupYear))].sort((a, b) => b - a);
+---
+
+<Layout locale={locale} title={t.publications}>
+  <PageHeading title={t.publications} />
+  <form class="publication-filters" role="search" hidden>
+    <div class="search-field">
+      <label for="paper-search">{t.search}</label>
+      <input id="paper-search" type="search" placeholder={t.searchPlaceholder} autocomplete="off" />
+    </div>
+    <div class="topic-field">
+      <label for="topic-filter">{t.researchArea}</label>
+      <select id="topic-filter">
+        <option value="all">{t.allResearch}</option>
+        {research.map((area) => (
+          <option value={area.id}>{area.shortTitle}</option>
+        ))}
+        {publications.some((paper) => paper.topics.length === 0) && (
+          <option value="other">{t.otherPublications}</option>
+        )}
+      </select>
+    </div>
+    <p
+      class="result-count visually-hidden"
+      data-one={t.resultsOne}
+      data-many={t.resultsMany}
+      role="status"
+      aria-live="polite"
+    >
+      {t.resultsMany.replace('{count}', String(publications.length))}
+    </p>
+  </form>
+  <div id="publication-list">
+    {years.map((year) => (
+      <section class="publication-year" data-year-group>
+        <h2>{year}</h2>
+        <div>
+          {publications
+            .filter((p) => publicationGroupYear(p) === year)
+            .map((p) => (
+              <PublicationEntry locale={locale} publication={p} />
+            ))}
+        </div>
+      </section>
+    ))}
+  </div>
+  <div class="empty-state" id="no-results" hidden>
+    <h2>{t.noResults}</h2>
+    <p>{t.searchSuggestion}</p>
+    <button class="button" type="button" id="reset-filters">
+      {t.clearFilters}
+    </button>
+  </div>
+</Layout>
+<script>
+  import { matchesPublication } from '../lib/publication-filter.mjs';
+  const form = document.querySelector<HTMLFormElement>('.publication-filters');
+  const search = document.querySelector<HTMLInputElement>('#paper-search');
+  const topic = document.querySelector<HTMLSelectElement>('#topic-filter');
+  const entries = [...document.querySelectorAll<HTMLElement>('[data-publication]')];
+  const count = document.querySelector<HTMLElement>('.result-count');
+  const empty = document.querySelector<HTMLElement>('#no-results');
+  if (form && search && topic && count && empty) {
+    form.hidden = false;
+    const update = (syncUrl = true) => {
+      let visible = 0;
+      entries.forEach((entry) => {
+        const match = matchesPublication(
+          entry.dataset.search ?? '',
+          entry.dataset.topics ?? '',
+          search.value,
+          topic.value,
+        );
+        entry.hidden = !match;
+        if (match) visible++;
+      });
+      document.querySelectorAll<HTMLElement>('[data-year-group]').forEach((group) => {
+        group.hidden = !group.querySelector('[data-publication]:not([hidden])');
+      });
+      count.textContent =
+        (visible === 1 ? count.dataset.one : count.dataset.many)?.replace(
+          '{count}',
+          String(visible),
+        ) ?? '';
+      empty.hidden = visible !== 0;
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        if (search.value.trim()) url.searchParams.set('q', search.value);
+        else url.searchParams.delete('q');
+        if (topic.value !== 'all') url.searchParams.set('topic', topic.value);
+        else url.searchParams.delete('topic');
+        window.history.replaceState(null, '', url);
+        window.dispatchEvent(new Event('publication-filters-change'));
+      }
+    };
+    const readUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      search.value = params.get('q') ?? '';
+      const selected = params.get('topic') ?? 'all';
+      topic.value = [...topic.options].some((option) => option.value === selected)
+        ? selected
+        : 'all';
+      update(false);
+    };
+    readUrl();
+    window.addEventListener('popstate', readUrl);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    search.addEventListener('input', () => update());
+    topic.addEventListener('change', () => update());
+    document.querySelector('#reset-filters')?.addEventListener('click', () => {
+      search.value = '';
+      topic.value = 'all';
+      update();
+      search.focus();
+    });
+  }
+</script>

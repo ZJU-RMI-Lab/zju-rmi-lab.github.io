@@ -1,5 +1,14 @@
 ---
-import { site } from '../data/site';
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
+import { localizedPath } from '../i18n/locales';
+import { getSite } from '../i18n/content';
+const site = getSite(locale);
 import { withBase } from '../lib/paths';
 import LabLogo from './LabLogo.astro';
 import SocialIcon from './SocialIcon.astro';
@@ -7,35 +16,35 @@ import SocialIcon from './SocialIcon.astro';
 
 <footer class="site-footer container">
   <div class="footer-content">
-    <div class="footer-brands" aria-label="University and lab">
-      <a class="footer-brand" href="https://www.zju.edu.cn/" aria-label="Zhejiang University">
+    <div class="footer-brands" aria-label={t.universityAndLab}>
+      <a class="footer-brand" href="https://www.zju.edu.cn/" aria-label={site.university}>
         <img
           class="footer-university-logo"
           src={withBase('/images/brand/zhejiang-university.svg')}
-          alt="Zhejiang University"
+          alt={site.university}
           width="175"
           height="175"
         />
       </a>
-      <a class="footer-brand" href={withBase('/')} aria-label={`${site.name} home`}>
-        <LabLogo class="footer-lab-logo" />
+      <a class="footer-brand" href={withBase(localizedPath('/', locale))} aria-label={t.homeLink}>
+        <LabLogo locale={locale} class="footer-lab-logo" />
       </a>
     </div>
-    <div class="social-links" aria-label="Lab social channels">
-      <a class="social-link" href={site.youtube} aria-label="RMI Lab on YouTube" title="YouTube">
+    <div class="social-links" aria-label={t.socialChannels}>
+      <a class="social-link" href={site.youtube} aria-label={t.youtubeLabel} title="YouTube">
         <SocialIcon name="youtube" />
       </a>
       {site.github ? (
-        <a class="social-link" href={site.github} aria-label="RMI Lab on GitHub" title="GitHub">
+        <a class="social-link" href={site.github} aria-label={t.githubLabel} title="GitHub">
           <SocialIcon name="github" />
         </a>
       ) : (
         <span
           class="social-link social-placeholder"
           role="img"
-          aria-label="GitHub link to be added"
+          aria-label={t.githubPending}
           aria-disabled="true"
-          title="GitHub link to be added"
+          title={t.githubPending}
         >
           <SocialIcon name="github" />
         </span>

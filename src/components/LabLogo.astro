@@ -1,14 +1,18 @@
 ---
-import { site } from '../data/site';
+import type { Locale } from '../i18n/locales';
+import { getSite } from '../i18n/content';
 import { withBase } from '../lib/paths';
-interface Props { class?: string; }
-const { class: className } = Astro.props;
+interface Props {
+  class?: string;
+  locale?: Locale;
+}
+const { class: className, locale = 'en' } = Astro.props;
 ---
 
 <img
   class={className}
   src={withBase('/images/brand/rmi-lab.svg')}
-  alt={site.name}
+  alt={getSite(locale).name}
   width="5372"
   height="2140"
 />

@@ -185,6 +185,7 @@ main {
   text-decoration: none;
 }
 .header-inner nav {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 36px;
@@ -198,6 +199,22 @@ main {
 .header-inner nav a:hover {
   color: var(--link);
   font-weight: 650;
+  text-decoration: none;
+}
+.language-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: 28px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.language-switch:hover {
+  color: var(--link);
   text-decoration: none;
 }
 .menu-toggle {
@@ -615,11 +632,11 @@ main {
   position: absolute;
   max-width: none;
 }
-.person-name-english,
-.person-name-chinese {
+.person-name-primary,
+.person-name-secondary {
   display: inline-block;
 }
-.person-member .person-name-chinese {
+.person-member .person-name-secondary {
   display: block;
   font-size: 0.9375rem;
   font-weight: 400;
@@ -707,20 +724,30 @@ main {
   font-size: 0.9375rem;
   color: var(--muted);
 }
-.alumni-cohorts {
+.alumni-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 32px 24px;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
 }
-.alumni-roster {
-  display: grid;
-  gap: 3px;
-  font-size: 0.9375rem;
+.alumni-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: start;
+  gap: 2px 10px;
+  padding-block: 5px;
+  font-size: 1rem;
   line-height: 1.45;
 }
-.alumni-roster li {
-  padding-block: 1px;
+.alumni-name {
+  font-weight: 600;
+}
+.alumni-name .person-name-secondary {
+  font-weight: 400;
+}
+.alumni-details {
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 /* Locally hosted paper videos use the same type scale and metadata spacing as Publications. */
@@ -788,11 +815,22 @@ main {
 }
 
 @media (max-width: 1000px) {
+  .alumni-list {
+    grid-template-columns: 1fr;
+  }
+  .language-switch {
+    margin-left: 12px;
+  }
+  .header-inner {
+    gap: 22px;
+  }
   .header-inner nav {
     gap: 26px;
   }
-  .alumni-cohorts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 761px) and (max-width: 800px) {
+  .header-inner nav {
+    gap: 24px;
   }
 }
 @media (max-width: 760px) {
@@ -802,13 +840,19 @@ main {
     gap: 0;
     padding-block: 16px;
   }
+  .language-switch {
+    margin-left: auto;
+    margin-right: 20px;
+  }
   .header-lab-logo {
     height: 52px;
   }
   .menu-toggle {
+    order: 2;
     display: block;
   }
   .header-inner nav {
+    order: 3;
     flex-basis: 100%;
     display: grid;
     grid-template-columns: repeat(3, max-content);
@@ -885,10 +929,6 @@ main {
   .social-links {
     gap: 8px;
   }
-  .alumni-cohorts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 18px;
-  }
   .publication-filters {
     grid-template-columns: 1fr;
     gap: 15px;
@@ -941,8 +981,5 @@ main {
   }
   .footer-brands {
     gap: 20px;
-  }
-  .alumni-cohorts {
-    grid-template-columns: 1fr;
   }
 }

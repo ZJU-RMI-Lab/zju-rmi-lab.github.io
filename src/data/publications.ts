@@ -14,6 +14,8 @@ const records: Publication[] = [
     topics: ['locomotion'],
     summary:
       'SSR combines imagined foothold guidance, latent-space symmetry augmentation, and terrain-specific motion priors to achieve stable, coordinated humanoid traversal across varied terrain and long outdoor routes.',
+    summaryZh:
+      'SSR 结合想象落足点引导、潜空间对称性增强和地形特定运动先验，使人形机器人在多样地形与长距离户外路线中实现稳定、协调的通行。',
     keywords: [
       '人形',
       '稀疏落足',
@@ -54,6 +56,8 @@ const records: Publication[] = [
     topics: ['locomotion'],
     summary:
       'CReF combines depth and proprioception through cross-modal attention and gated recurrent fusion to enable humanoids to traverse complex terrain with zero-shot transfer to real-world environments.',
+    summaryZh:
+      'CReF 通过跨模态注意力和门控循环融合结合深度感知与本体感知，使人形机器人能够穿越复杂地形，并零样本迁移至真实环境。',
     keywords: [
       '人形',
       '深度视觉',
@@ -107,6 +111,8 @@ const records: Publication[] = [
     topics: ['navigation'],
     summary:
       'A goal-initialized navigation policy learns internal directional awareness from proprioceptive history and temporal depth, reaching distant goals without repeated external goal updates.',
+    summaryZh:
+      '该导航策略以目标进行初始化，从本体感知历史与时序深度信息中学习内在方向感知能力，无需反复接收外部目标更新即可到达远处目标。',
     keywords: [
       '足式导航',
       '目标条件',
@@ -152,6 +158,8 @@ const records: Publication[] = [
     topics: ['locomotion'],
     summary:
       'LF2WB stores forward-view depth and proprioceptive information in a compact associative memory, enabling collision-free backward locomotion over complex terrain without rear-facing vision.',
+    summaryZh:
+      'LF2WB 将前视深度与本体感知信息存储于紧凑的关联记忆中，使机器人无需后视视觉，也能在复杂地形上实现无碰撞后退运动。',
     keywords: [
       '视觉记忆',
       '后退行走',
@@ -202,6 +210,8 @@ const records: Publication[] = [
     topics: ['locomotion'],
     summary:
       'PUMA learns perception-driven polar foothold priors within a single-stage reinforcement learning framework, enabling agile quadruped parkour across challenging discrete terrains in simulation and on hardware.',
+    summaryZh:
+      'PUMA 在单阶段强化学习框架中学习感知驱动的极坐标落足点先验，使四足机器人在仿真和实机中跨越具有挑战性的离散地形，实现敏捷跑酷。',
     keywords: [
       '四足',
       '跑酷',
@@ -254,6 +264,8 @@ const records: Publication[] = [
     topics: ['locomotion'],
     summary:
       'START reconstructs local terrain heightmaps from onboard vision and proprioception in a single-stage learning framework, enabling precise quadruped foot placement and zero-shot traversal of sparse, irregular footholds.',
+    summaryZh:
+      'START 在单阶段学习框架中，利用机载视觉与本体感知重建局部地形高度图，实现四足机器人的精确落足，并零样本通过稀疏、不规则落足点地形。',
     keywords: [
       '稀疏落足',
       '地形重建',
@@ -302,6 +314,8 @@ const records: Publication[] = [
     topics: ['control'],
     summary:
       'A training-and-synthesis framework combines gait-conditioned quadruped policies into a multiskill controller that switches smoothly between gaits while maintaining low transport costs across velocity commands.',
+    summaryZh:
+      '该训练与合成框架将以步态为条件的四足运动策略整合为多技能控制器，在不同速度指令下实现步态间平滑切换，同时保持较低的单位运输能耗。',
     keywords: [
       '四足',
       '多步态',
@@ -361,6 +375,7 @@ const records: Publication[] = [
     topics: ['locomotion'],
     summary:
       'Evaluates wheeled-legged platforms on high-altitude terrain, including multimode locomotion, terrain classification, localization, and mapping.',
+    summaryZh: '在高海拔地形中评估轮足机器人平台，涵盖多模式运动、地形分类、定位与建图。',
     keywords: ['wheeled-legged robots', 'field robotics', 'terrain classification', 'mapping'],
     paper: 'https://doi.org/10.1016/j.birob.2025.100256',
     sources: [
@@ -388,6 +403,8 @@ const records: Publication[] = [
     topics: ['locomotion'],
     summary:
       'MOVE uses a pseudo-siamese network with supervised and contrastive learning to integrate vision and proprioception, enabling a quadruped to climb, leap, and crawl in multiple directions despite a limited field of view.',
+    summaryZh:
+      'MOVE 采用结合监督学习与对比学习的伪孪生网络，融合视觉和本体感知，使四足机器人在视野受限的情况下仍能沿多个方向攀爬、跳跃和匍匐。',
     keywords: [
       '有限视野',
       '全向运动',
@@ -428,6 +445,8 @@ const records: Publication[] = [
     topics: ['navigation'],
     summary:
       'A hierarchical RegionGraph framework preserves spatial information about unexplored areas and decomposes global exploration into asynchronous subtasks, improving multi-robot exploration efficiency in simulation and real-world experiments.',
+    summaryZh:
+      '分层 RegionGraph 框架保留未探索区域的空间信息，并将全局探索分解为异步子任务，在仿真和真实实验中提升多机器人探索效率。',
     keywords: ['multi-robot exploration', 'task allocation', 'region graph'],
     paper: 'https://doi.org/10.48550/arXiv.2503.12876',
     sources: [
@@ -454,6 +473,7 @@ const records: Publication[] = [
     topics: ['navigation'],
     summary:
       'Coordinates decentralized multi-robot exploration while maintaining communication connectivity and adapting to changing team relationships.',
+    summaryZh: '在维持通信连通性的同时协调去中心化多机器人探索，并适应机器人团队关系的动态变化。',
     keywords: [
       'multi-robot exploration',
       'communication connectivity',
@@ -485,6 +505,8 @@ const records: Publication[] = [
     topics: ['control'],
     summary:
       'Saliency analysis identifies the state estimates most important for humanoid locomotion, guiding estimation choices that improve tracking accuracy and robustness in simulation and real-world deployment.',
+    summaryZh:
+      '通过显著性分析识别人形机器人运动中最重要的状态估计量，为估计量的选择提供依据，从而提升仿真与实机部署中的跟踪精度和鲁棒性。',
     keywords: [
       '人形',
       '状态估计',
@@ -527,6 +549,8 @@ const records: Publication[] = [
     topics: ['locomotion'],
     summary:
       'Dual-level implicit and explicit estimation connects proprioception and terrain observations in a single-stage policy for quadruped parkour and zero-shot physical deployment.',
+    summaryZh:
+      '通过隐式与显式双层估计，在单阶段策略中关联本体感知与地形观测，实现四足机器人跑酷和零样本实机部署。',
     keywords: [
       '四足跑酷',
       '隐式显式学习',
@@ -573,6 +597,8 @@ const records: Publication[] = [
     topics: ['navigation'],
     summary:
       'A tightly coupled LiDAR-inertial SLAM system incorporates structural plane constraints into keyframe graph optimization to reduce accumulated localization error across multiple building floors.',
+    summaryZh:
+      '该紧耦合激光雷达—惯性 SLAM 系统将结构平面约束引入关键帧图优化，降低跨楼层定位中的累积误差。',
     keywords: ['LiDAR', 'inertial sensing', 'SLAM', 'plane constraints'],
     paper: 'https://doi.org/10.1109/arso60199.2024.10557752',
     sources: [
@@ -603,6 +629,8 @@ const records: Publication[] = [
     topics: ['control'],
     summary:
       'A gait-conditioned rapid motor adaptation policy learns reference-free humanoid locomotion and demonstrates robustness to disturbances, turning commands, slopes, and steps in simulation.',
+    summaryZh:
+      '以步态为条件的快速运动自适应策略，无需参考动作即可学习人形机器人运动，并在仿真中展现出对扰动、转向指令、斜坡和台阶的鲁棒性。',
     keywords: [
       '双足',
       '步态条件',
@@ -643,6 +671,8 @@ const records: Publication[] = [
     topics: ['navigation'],
     summary:
       'Region segmentation and vehicle-routing optimization coordinate multi-robot exploration tours using estimates of unexplored workload and spatial structure, improving exploration speed, travel distance, and coverage overlap.',
+    summaryZh:
+      '结合区域分割与车辆路径问题（VRP）优化，利用对未探索工作量和空间结构的估计来协调多机器人探索路线，提高探索速度、缩短行进距离并减少重复覆盖。',
     keywords: ['autonomous exploration', 'region segmentation', 'vehicle routing'],
     paper: 'https://doi.org/10.1007/978-981-99-6498-7_40',
     sources: [
@@ -672,6 +702,8 @@ const records: Publication[] = [
     topics: [],
     summary:
       'Studies existence, uniqueness, and maximal solution intervals for a second-order nonlinear system with discontinuous input, with a robot example.',
+    summaryZh:
+      '研究具有无界变量和不连续输入的二阶非线性系统解的存在性、唯一性及最大解区间，并给出机器人应用示例。',
     keywords: ['nonlinear systems', 'existence and uniqueness', 'discontinuous input'],
     paper: 'https://doi.org/10.1080/27690911.2022.2151595',
     sources: [
@@ -696,6 +728,7 @@ const records: Publication[] = [
     topics: [],
     summary:
       'An editorial introducing a special issue on control, perception, and learning for legged robots.',
+    summaryZh: '介绍足式机器人控制、感知与学习专刊的编者按。',
     keywords: ['legged robotics', 'editorial', 'control', 'perception', 'learning'],
     paper: 'https://doi.org/10.1049/csy2.12075',
     sources: [
@@ -721,6 +754,7 @@ const records: Publication[] = [
     topics: ['navigation'],
     summary:
       'Studies coordinated exploration by multiple robots when inter-robot communication bandwidth is limited.',
+    summaryZh: '研究机器人间通信带宽受限条件下的多机器人协同探索。',
     keywords: ['multi-robot exploration', 'bandwidth constraints', 'coordination'],
     paper: 'https://doi.org/10.1109/ssrr56537.2022.10018691',
     sources: [
@@ -747,6 +781,8 @@ const records: Publication[] = [
     topics: ['control'],
     summary:
       'A hybrid biped controller assigns reinforcement learning to stance control and heuristics to swing control, improving training and simulated velocity tracking while enabling real-robot deployment with additional feedback stabilization.',
+    summaryZh:
+      '该混合双足控制器采用强化学习控制支撑相、启发式方法控制摆动相，提高训练效率与仿真中的速度跟踪性能，并结合额外的反馈稳定机制实现实机部署。',
     keywords: [
       '双足',
       '混合控制',
@@ -792,6 +828,8 @@ const records: Publication[] = [
     topics: ['control'],
     summary:
       'Pretraining on model-based controller data followed by reinforcement learning efficiently produces robust quadruped bounding, with direct deployment on Jueying Mini across uneven indoor and outdoor terrain.',
+    summaryZh:
+      '先使用基于模型的控制器数据进行预训练，再通过强化学习高效获得鲁棒的四足纵跳步态，并直接部署于Jueying Mini，在室内外不平整地形上运行。',
     keywords: [
       '四足',
       'bounding',
@@ -840,6 +878,8 @@ const records: Publication[] = [
     paper: 'https://doi.org/10.1016/j.birob.2023.100118',
     summary:
       'A CTPNpro detector with feature fusion and residual connections is paired with CNN–bidirectional LSTM–CTC recognition to read multiple types of digital instruments, with effectiveness evaluated on a dedicated calibration-system dataset.',
+    summaryZh:
+      '将融合特征与残差连接的 CTPNpro 检测器，与 CNN—双向 LSTM—CTC 识别模型相结合，实现多类数字仪表读数识别，并在专用校准系统数据集上验证其有效性。',
     citation:
       '@article{wen2023design,\n  title={{Design of recognition algorithm for multiclass digital display instrument based on convolution neural network}},\n  author={Wen, Xuanzhang and Wang, Yuxia and Zhu, Qiuguo and Wu, Jun and Xiong, Rong and Xie, Anhuan},\n  journal={Biomimetic Intelligence and Robotics},\n  volume={3},\n  number={3},\n  pages={100118},\n  year={2023},\n  publisher={Elsevier},\n  doi={10.1016/j.birob.2023.100118}\n}',
     doi: '10.1016/j.birob.2023.100118',
@@ -872,6 +912,7 @@ const records: Publication[] = [
     paper: 'https://doi.org/10.1109/iros47612.2022.9981897',
     summary:
       'This work studies vision-assisted localization and terrain reconstruction for quadruped robots.',
+    summaryZh: '研究四足机器人的视觉辅助定位与地形重建。',
     citation:
       '@inproceedings{zhang2022vision,\n  title={{Vision-Assisted Localization and Terrain Reconstruction with Quadruped Robots}},\n  author={Zhang, Chengyang and Zhang, Jiashi and Wu, Jun and Zhu, Qiuguo},\n  booktitle={2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n  pages={13571--13577},\n  year={2022},\n  organization={IEEE},\n  doi={10.1109/iros47612.2022.9981897}\n}',
     doi: '10.1109/iros47612.2022.9981897',
@@ -905,6 +946,7 @@ const records: Publication[] = [
     paper: 'https://doi.org/10.1109/m2vip49856.2021.9665045',
     summary:
       'This work investigates unsupervised transfer learning for video prediction using a generative adversarial network.',
+    summaryZh: '研究利用生成对抗网络进行视频预测的无监督迁移学习方法。',
     citation:
       '@inproceedings{shi2021unsupervised,\n  title={{Unsupervised Transfer Learning For Video Prediction Based on Generative Adversarial Network}},\n  author={Shi, Jiwen and Zhu, Qiuguo and Wu, Jun},\n  booktitle={2021 27th International Conference on Mechatronics and Machine Vision in Practice (M2VIP)},\n  pages={115--120},\n  year={2021},\n  organization={IEEE},\n  doi={10.1109/m2vip49856.2021.9665045}\n}',
     doi: '10.1109/m2vip49856.2021.9665045',
@@ -938,6 +980,7 @@ const records: Publication[] = [
     paper: 'https://doi.org/10.1109/iros51168.2021.9636147',
     summary:
       'This work investigates learning-based recognition of contact states for robotic peg-in-hole assembly.',
+    summaryZh: '研究面向机器人轴孔装配、基于学习的接触状态识别方法。',
     citation:
       '@inproceedings{yan2021learning,\n  title={{Learning-based Contact Status Recognition for Peg-in-Hole Assembly}},\n  author={Yan, Chaojie and Wu, Jun and Zhu, Qiuguo},\n  booktitle={2021 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n  pages={6003--6009},\n  year={2021},\n  organization={IEEE},\n  doi={10.1109/iros51168.2021.9636147}\n}',
     doi: '10.1109/iros51168.2021.9636147',
@@ -971,6 +1014,8 @@ const records: Publication[] = [
     pdf: 'https://arxiv.org/pdf/2011.00806',
     summary:
       'Kinodynamic path search followed by omnidirectional timed-elastic-band optimization generates dynamically feasible quadruped navigation trajectories, validated in simulation and on the Jueying Mini robot.',
+    summaryZh:
+      '通过考虑运动学与动力学约束的路径搜索，以及后续全向时间弹性带优化，生成满足动力学约束的四足机器人导航轨迹，并在仿真和Jueying Mini 机器人上验证。',
     citation:
       '@inproceedings{wang2021search,\n  title={{Search-based Kinodynamic Motion Planning for Omnidirectional Quadruped Robots}},\n  author={Wang, Pei and Zhou, Xiaoyu and Zhao, Qingteng and Wu, Jun and Zhu, Qiuguo},\n  booktitle={2021 IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)},\n  pages={823--829},\n  year={2021},\n  organization={IEEE},\n  doi={10.1109/aim46487.2021.9517405}\n}',
     doi: '10.1109/aim46487.2021.9517405',

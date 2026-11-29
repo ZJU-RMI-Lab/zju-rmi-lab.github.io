@@ -1,14 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import campusImage from '../assets/yuquan-campus.png';
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
 import { homeCover } from '../data/home';
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const t = messages[locale];
 ---
 
-<section class="campus-cover" aria-label="Our campus and mission">
+<section class="campus-cover" aria-label={t.campusLabel}>
   <div class="cover-media">
     <Image
       src={campusImage}
-      alt="Historic teaching buildings, trees, and wooded hills at Zhejiang University's Yuquan campus."
+      alt={t.campusAlt}
       widths={[800, 1200, 1600, 2087]}
       sizes="(max-width: 1200px) 100vw, 1080px"
       format="webp"
@@ -17,7 +24,7 @@ import { homeCover } from '../data/home';
       fetchpriority="high"
     />
   </div>
-  <p class="cover-mission">{homeCover.mission}</p>
+  <p class="cover-mission">{locale === 'zh' ? homeCover.missionZh : homeCover.mission}</p>
 </section>
 
 <style>
@@ -49,6 +56,10 @@ import { homeCover } from '../data/home';
     font-size: clamp(1.375rem, 2.3vw, 1.875rem);
     font-style: italic;
     line-height: 1.35;
+  }
+  .cover-mission:lang(zh-CN) {
+    /* CJK serif fonts often lack italic faces; allow synthesis for this line only. */
+    font-synthesis: style;
   }
   @media (max-width: 760px) {
     .cover-mission {

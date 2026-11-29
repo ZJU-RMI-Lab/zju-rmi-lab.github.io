@@ -1,14 +1,19 @@
 ---
+import type { Locale } from '../i18n/locales';
+import { displayName } from '../i18n/locales';
+import { messages } from '../i18n/messages';
 import type { Person } from '../data/types';
 import { withBase } from '../lib/paths';
 import PersonName from './PersonName.astro';
 import PersonLinks from './PersonLinks.astro';
 interface Props {
   person: Person;
+  locale?: Locale;
   variant?: 'faculty' | 'member';
   yearLabel?: 'Joined' | 'Enrolled';
 }
-const { person, variant = 'member', yearLabel = 'Joined' } = Astro.props;
+const { locale = 'en', person, variant = 'member', yearLabel = 'Joined' } = Astro.props;
+const t = messages[locale];
 const crop = person.imageCrop;
 const cropStyle = crop
   ? {
@@ -30,7 +35,11 @@ const cropStyle = crop
         class:list={{ 'portrait-cropped': !!crop }}
         style={cropStyle}
         src={withBase(person.image || '/images/portrait-placeholder.svg')}
-        alt={person.isPlaceholder || !person.image ? 'Portrait placeholder' : person.name}
+        alt={
+          person.isPlaceholder || !person.image
+            ? t.portraitPlaceholder
+            : displayName(person.name, locale)
+        }
         width="160"
         height="160"
         loading="lazy"
@@ -39,16 +48,16 @@ const cropStyle = crop
   </div>
   <div class="person-copy">
     <h3>
-      <PersonName name={person.name} />
+      <PersonName locale={locale} name={person.name} />
     </h3>
     {variant === 'faculty' && person.role && <p class="person-role">{person.role}</p>}
     {person.bio && <p class="person-bio">{person.bio}</p>}
     {person.year && (
       <p class="person-year">
-        {yearLabel} {person.year}
+        {yearLabel === 'Joined' ? t.joined : t.enrolled} {person.year}
       </p>
     )}
     {person.interests && <p class="person-interests">{person.interests}</p>}
-    <PersonLinks name={person.name} links={person.links} />
+    <PersonLinks locale={locale} name={person.name} links={person.links} />
   </div>
 </article>
