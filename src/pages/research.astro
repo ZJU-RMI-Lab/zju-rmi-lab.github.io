@@ -38,7 +38,8 @@ const papersById = new Map(publications.map((paper) => [paper.id, paper]));
       <section class="research-topic" id={area.id} aria-labelledby={`${area.id}-heading`}>
         <h2 id={`${area.id}-heading`}>{area.title}</h2>
         <div class="selected-publications">
-          {area.publications.map((id) => {
+          {area.id === 'manipulation' && <p>Related work on contact sensing for robotic assembly</p>}
+          {area.publications.slice(0, 2).map((id) => {
             const paper = papersById.get(id);
             return paper && <PublicationEntry publication={paper} anchorId={`${area.id}-${id}`} />;
           })}

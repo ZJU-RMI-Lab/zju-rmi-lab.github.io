@@ -14,6 +14,8 @@ export interface Publication {
   /** One primary topic per paper; [] keeps historical work in Publications only. */
   topics: [] | [ResearchId];
   paper?: string;
+  pdf?: string;
+  supplement?: string;
   image?: string;
   imageWidth?: number;
   imageHeight?: number;

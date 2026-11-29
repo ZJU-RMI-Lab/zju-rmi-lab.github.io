@@ -1,6 +1,6 @@
 # 展示素材来源
 
-当前Research和Publications仅含3条示例记录，图片使用本仓库的`public/images/paper-placeholder.svg`，不是实验结果。真实论文清单、原PDF配图与审校资料已保存在独立的完整版本备份中。
+论文卡片采用对应论文原文中的方法图，文件名与论文记录的 id 对应。
 
 ## 首页
 
