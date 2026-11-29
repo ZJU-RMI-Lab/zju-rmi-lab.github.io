@@ -47,7 +47,7 @@ const announcements = [
   {
     date: '2026-08',
     displayDate: 'Aug 2026',
-    publicationId: 'ssr',
+    publicationId: 'yussr',
     venue: 'Conference on Robot Learning (CoRL) 2026',
     name: 'SSR',
     beforeName: '',
@@ -58,7 +58,7 @@ const announcements = [
   {
     date: '2026-08',
     displayDate: 'Aug 2026',
-    publicationId: 'cref',
+    publicationId: 'hao2026cref',
     venue: 'IEEE Robotics and Automation Letters (RA-L)',
     name: 'CReF',
     beforeName: '',
@@ -69,7 +69,7 @@ const announcements = [
   {
     date: '2026-06',
     displayDate: 'Jun 2026',
-    publicationId: 'puma',
+    publicationId: 'wang2026puma',
     venue: 'IEEE Robotics and Automation Letters (RA-L)',
     name: 'PUMA',
     beforeName: '',
@@ -91,7 +91,7 @@ const announcements = [
   {
     date: '2026-03',
     displayDate: 'Mar 2026',
-    publicationId: 'look-forward-walk-backward',
+    publicationId: 'luo2026look',
     venue: 'IEEE International Conference on Robotics and Automation (ICRA) 2026',
     name: 'LF2WB',
     beforeName: 'Our ',
@@ -102,7 +102,7 @@ const announcements = [
   {
     date: '2026-02',
     displayDate: 'Feb 2026',
-    publicationId: 'start',
+    publicationId: 'yu2025start',
     venue: 'IEEE Robotics and Automation Letters (RA-L)',
     name: 'START',
     beforeName: '',
@@ -112,7 +112,7 @@ const announcements = [
   },
 ];
 
-// Until a real paper replaces the templates, link to Publications without a missing anchor.
+// Keep News links aligned with the shared publication IDs; fall back only if a record is removed.
 const publicationIds = new Set(publications.map((paper) => paper.id));
 export const news = announcements.map((item) => ({
   ...item,

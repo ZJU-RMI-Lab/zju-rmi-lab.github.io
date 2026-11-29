@@ -27,7 +27,7 @@ npm test
 - `src/data/publications.ts`：唯一论文数据源。Research根据每篇的`topics`自动归类，Publications按`date`倒序并分年显示。
 - `src/data/research.ts`：五个研究方向及简介。
 - `src/data/home.ts`：封面视频、照片及News；链接独立于模板论文。
-- `src/data/media.ts`：展示视频及其直接论文链接。
+- `src/data/media.ts`：本地视频和封面；论文标题、发表信息、资源链接与排序自动复用 Publications。维护方法见 [docs/MEDIA.md](docs/MEDIA.md)。
 - `src/data/people.ts`：导师、学生及校友。
 - `src/components/PublicationEntry.astro`：两个论文页面共用的排版与Cite组件。
 - `src/styles/global.css`：字体、颜色、间距及响应式样式。

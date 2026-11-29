@@ -2,20 +2,15 @@
 import type { Publication } from '../data/types';
 import { withBase } from '../lib/paths';
 import ResourceIcon from './ResourceIcon.astro';
-import { publicationGroupYear } from '../lib/publication-order.mjs';
+import { publicationSearchText } from '../lib/publication-filter.mjs';
 interface Props {
   publication: Publication;
   anchorId?: string;
 }
 const { publication: p, anchorId = Astro.props.publication.id } = Astro.props;
-const searchable = [
-  p.title,
-  ...p.authors,
-  p.venue,
-  p.year,
-  publicationGroupYear(p),
-  ...(p.keywords ?? []),
-].join(' ');
+const searchable = publicationSearchText(p);
+// Prefix aliases on Research to avoid duplicate IDs across topics.
+const anchorPrefix = anchorId.slice(0, -p.id.length);
 const citationId = `${anchorId}-citation`;
 const ImageWrapper = p.paper ? 'a' : 'div';
 ---
@@ -28,6 +23,9 @@ const ImageWrapper = p.paper ? 'a' : 'div';
   data-search={searchable}
   data-topics={p.topics.length ? p.topics.join(' ') : 'other'}
 >
+  {(p.aliases ?? []).map((alias) => (
+    <span class="publication-alias" id={`${anchorPrefix}${alias}`} aria-hidden="true" />
+  ))}
   <div class="publication-main">
     {p.image && (
       <ImageWrapper

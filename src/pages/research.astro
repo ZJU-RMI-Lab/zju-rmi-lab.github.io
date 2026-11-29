@@ -9,18 +9,26 @@ const papersById = new Map(publications.map((paper) => [paper.id, paper]));
 
 <Layout title="Research">
   <PageHeading title="Research" compact />
-  <p class="research-introduction">
-    Our research connects perception, learning, planning, and control to enable autonomous movement
-    and interaction in complex, unstructured environments. We develop methods that bring together
-    sensory information, task objectives, and robot dynamics to produce agile, robust, and adaptable
-    behavior. Our five research themes address complementary aspects of this challenge: using
-    perception to guide locomotion, navigating and exploring unknown spaces, grounding language and
-    vision in manipulation, coordinating humanoid whole-body motion, and adapting locomotion to
-    disturbances and changing dynamics. Across these themes, we emphasize the connection between
-    intelligent decision-making and reliable physical execution. Our long-term objective is to
-    integrate these capabilities into autonomous robots that generalize across tasks and
-    environments and coordinate movement with purposeful interaction.
-  </p>
+  <div class="research-introduction">
+    <p>
+      Our research connects perception, learning, planning, and control to enable autonomous
+      movement and interaction in complex, unstructured environments. We develop methods that bring
+      together sensory information, task objectives, and robot dynamics to produce agile, robust,
+      and adaptable behavior.
+    </p>
+    <p>
+      Our five research themes address complementary aspects of this challenge: using perception to
+      guide locomotion, navigating and exploring unknown spaces, grounding language and vision in
+      manipulation, coordinating humanoid whole-body motion, and adapting locomotion to disturbances
+      and changing dynamics.
+    </p>
+    <p>
+      Across these themes, we emphasize the connection between intelligent decision-making and
+      reliable physical execution. Our long-term objective is to integrate these capabilities into
+      autonomous robots that generalize across tasks and environments and coordinate movement with
+      purposeful interaction.
+    </p>
+  </div>
   <nav class="research-toc" aria-label="Research topics">
     <ul>
       {research.map((area) => (
@@ -38,8 +46,7 @@ const papersById = new Map(publications.map((paper) => [paper.id, paper]));
       <section class="research-topic" id={area.id} aria-labelledby={`${area.id}-heading`}>
         <h2 id={`${area.id}-heading`}>{area.title}</h2>
         <div class="selected-publications">
-          {area.id === 'manipulation' && <p>Related work on contact sensing for robotic assembly</p>}
-          {area.publications.slice(0, 2).map((id) => {
+          {area.publications.map((id) => {
             const paper = papersById.get(id);
             return paper && <PublicationEntry publication={paper} anchorId={`${area.id}-${id}`} />;
           })}

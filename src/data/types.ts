@@ -3,6 +3,8 @@ export type ResearchId = 'locomotion' | 'navigation' | 'manipulation' | 'whole-b
 export interface Publication {
   id: string;
   title: string;
+  /** Earlier public fragment IDs remain supported after a record is renamed. */
+  aliases?: string[];
   authors: string[];
   year: number;
   /** Publication date, or first preprint date; keep the precision of the source. */

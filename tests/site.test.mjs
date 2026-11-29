@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { matchesPublication } from '../src/lib/publication-filter.mjs';
+import { matchesPublication, publicationSearchText } from '../src/lib/publication-filter.mjs';
 import { publications } from '../src/data/publications.ts';
 import { research } from '../src/data/research.ts';
 import { media } from '../src/data/media.ts';
@@ -78,7 +78,7 @@ test('Research contains each paper once and configured thumbnails resolve', () =
   }
 });
 
-test('research references resolve and independent media links are valid', () => {
+test('research, news and media references resolve', () => {
   const ids = new Set(publications.map((p) => p.id));
   const topics = new Set(research.map((r) => r.id));
   assert.equal(ids.size, publications.length, 'Duplicate publication IDs');
@@ -92,7 +92,7 @@ test('research references resolve and independent media links are valid', () => 
     else assert.equal(target.hash, '', 'Do not link to a paper that has not been added yet');
   }
   for (const entry of homeCover.clips) assert.equal(new URL(entry.href).protocol, 'https:');
-  for (const entry of media) assert.equal(new URL(entry.paper).protocol, 'https:');
+  for (const entry of media) assert.ok(ids.has(entry.publication.id));
   for (const p of publications) {
     for (const topic of p.topics) assert.ok(topics.has(topic), topic);
     for (const field of ['paper', 'video', 'code', 'project'])
@@ -176,11 +176,7 @@ test('built internal routes, fragment links, scripts, and images resolve', () =>
   }
 });
 
-test('video embeds are deferred and publication resources remain available without JavaScript', () => {
-  const mediaPage = readFileSync(htmlPath('media'), 'utf8');
-  assert.doesNotMatch(mediaPage, /<iframe\b/);
-  for (const video of media)
-    assert.ok(mediaPage.includes(`https://www.youtube.com/watch?v=${video.youtubeId}`));
+test('publication resources remain available without JavaScript', () => {
   const publicationPage = readFileSync(htmlPath('publications'), 'utf8');
   for (const p of publications) {
     assert.ok(publicationPage.includes(`id="${p.id}"`));
@@ -218,12 +214,15 @@ test('Research and Publications render the same complete paper records', () => {
     );
   const selected = entries(researchPage);
   const all = entries(publicationPage);
+  assert.equal(selected.size, publications.filter((p) => p.topics.length).length);
   for (const area of research) {
     assert.ok(researchPage.includes(`href="#${area.id}"`));
-    for (const id of area.publications.slice(0, 2)) {
+    for (const id of area.publications) {
       assert.ok(selected.has(id), `Missing research paper: ${id}`);
       const normalizeCitationId = (html) =>
-        html.replace(/(id|aria-controls)="[^"]+-citation"/g, '$1="citation"');
+        html
+          .replace(/(id|aria-controls)="[^"]+-citation"/g, '$1="citation"')
+          .replace(/<span class="publication-alias"[^>]*><\/span>/g, '');
       assert.equal(
         normalizeCitationId(selected.get(id)),
         normalizeCitationId(all.get(id)),
@@ -251,4 +250,86 @@ test('lab alumni keep the five board columns and do not repeat current members',
   );
   for (const name of names)
     assert.ok(!current.has(name), `Current member listed as alumnus: ${name}`);
+});
+
+test('approved chronology survives metadata merges', () => {
+  const ordered = publications.map((p) => p.id);
+  const legacy = [
+    'yussr',
+    'hao2026cref',
+    'guide',
+    'luo2026look',
+    'wang2026puma',
+    'yu2025start',
+    'wang2025efficient',
+    'plateau-wheel-legged',
+    'li2025move',
+    'meng2025hierarchical',
+    'communication-maintained-exploration',
+    'wang2024toward',
+    'pie',
+    'zhang2024lidar',
+    'wei2023learning',
+    'xue2023efficient',
+    'nonlinear-solution-existence',
+    'legged-robotics-editorial',
+    'bandwidth-constrained-exploration',
+    'wang2022hybrid',
+    'wang2022efficient',
+  ];
+  assert.deepEqual(
+    ordered.filter((id) => legacy.includes(id)),
+    legacy,
+  );
+  assert.equal(publications.find((p) => p.id === 'wang2026puma').date, '2026-01-22');
+  assert.equal(publications.find((p) => p.id === 'yu2025start').date, '2025-12-18');
+});
+
+test('actual records support paper acronyms and restored keywords without SSRR false positives', () => {
+  const search = (query) =>
+    publications
+      .filter((p) => matchesPublication(publicationSearchText(p), p.topics.join(' '), query, 'all'))
+      .map((p) => p.id);
+  assert.deepEqual(search('SSR'), ['yussr']);
+  assert.deepEqual(search('LF2WB'), ['luo2026look']);
+  assert.ok(search('RA-L').includes('hao2026cref'));
+  assert.ok(search('地形重建').includes('yu2025start'));
+  assert.ok(search('GAN').includes('shi2021unsupervised'));
+  assert.equal(search('no-such-publication').length, 0);
+});
+
+test('Media shows the nine selected papers in the shared publication order', () => {
+  const ids = [
+    'yussr',
+    'hao2026cref',
+    'guide',
+    'luo2026look',
+    'wang2026puma',
+    'yu2025start',
+    'li2025move',
+    'wang2024toward',
+    'pie',
+  ];
+  assert.deepEqual(
+    media.map((entry) => entry.publication.id),
+    ids,
+  );
+  assert.deepEqual(
+    media.map((entry) => entry.publication),
+    publications.filter((p) => ids.includes(p.id)),
+  );
+  const html = readFileSync(htmlPath('media'), 'utf8');
+  assert.equal((html.match(/<video\b/g) ?? []).length, 9);
+  assert.doesNotMatch(html, /<iframe\b|<dialog\b|\sdownload(?:=|\s|>)/);
+  assert.equal((html.match(/controlslist="nodownload"/g) ?? []).length, 9);
+  assert.equal((html.match(/preload="none"/g) ?? []).length, 9);
+  for (const entry of media) {
+    const paper = entry.publication;
+    assert.ok(html.includes(`href="${base}/publications/#${paper.id}"`), paper.id);
+    for (const field of ['paper', 'pdf', 'project'])
+      if (paper[field])
+        assert.ok(html.includes(paper[field].replaceAll('&', '&amp;')), `${paper.id}: ${field}`);
+    for (const asset of [entry.src, entry.poster]) assert.ok(existsSync(join(dist, asset)), asset);
+    assert.equal(readFileSync(join(dist, entry.src)).subarray(4, 8).toString(), 'ftyp');
+  }
 });

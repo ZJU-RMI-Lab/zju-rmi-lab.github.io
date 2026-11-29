@@ -81,7 +81,7 @@ export const peopleGroups: PeopleGroup[] = [
       },
       {
         name: 'Liang Wang (王亮)',
-        year: 2025.9,
+        year: 2025,
         interests: 'Legged robotics; locomotion and navigation; whole-body control',
         image: '/images/people/wang-liang.jpg',
         links: links(
@@ -242,7 +242,7 @@ for (const group of peopleGroups) {
   );
 }
 
-// Chengyang Yue uses the common surname reading; Mustofa has no Chinese name.
+// Mustofa has no Chinese name.
 // Former members transcribed from the lab history board in rw/, one column per board column.
 export const alumniCohorts: LabAlumniCohort[] = [
   {
@@ -308,7 +308,7 @@ export const alumniCohorts: LabAlumniCohort[] = [
       'Taiwen Yang (杨太文)',
       'Yafei Li (李亚飞)',
       'Cenqin Li (李岑芹)',
-      'Chengyang Yue (乐呈阳)',
+      'Chengyang Zhang (张呈阳)',
       'Jinpeng Niu (牛锦鹏)',
     ],
   },
