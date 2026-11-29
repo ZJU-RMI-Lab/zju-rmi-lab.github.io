@@ -1,6 +1,7 @@
 ---
 import type { Person } from '../data/types';
 import { withBase } from '../lib/paths';
+import PersonName from './PersonName.astro';
 import PersonLinks from './PersonLinks.astro';
 interface Props {
   person: Person;
@@ -8,6 +9,15 @@ interface Props {
   yearLabel?: 'Joined' | 'Enrolled';
 }
 const { person, variant = 'member', yearLabel = 'Joined' } = Astro.props;
+const crop = person.imageCrop;
+const cropStyle = crop
+  ? {
+      width: `${(crop.width / crop.size) * 100}%`,
+      height: `${(crop.height / crop.size) * 100}%`,
+      left: `${(-crop.x / crop.size) * 100}%`,
+      top: `${(-crop.y / crop.size) * 100}%`,
+    }
+  : undefined;
 ---
 
 <article
@@ -15,16 +25,22 @@ const { person, variant = 'member', yearLabel = 'Joined' } = Astro.props;
   data-placeholder={person.isPlaceholder || undefined}
 >
   <div class="person-portrait">
-    <img
-      src={withBase(person.image || '/images/portrait-placeholder.svg')}
-      alt={person.isPlaceholder || !person.image ? 'Portrait placeholder' : person.name}
-      width="160"
-      height="160"
-      loading="lazy"
-    />
+    <div class="portrait-frame">
+      <img
+        class:list={{ 'portrait-cropped': !!crop }}
+        style={cropStyle}
+        src={withBase(person.image || '/images/portrait-placeholder.svg')}
+        alt={person.isPlaceholder || !person.image ? 'Portrait placeholder' : person.name}
+        width="160"
+        height="160"
+        loading="lazy"
+      />
+    </div>
   </div>
   <div class="person-copy">
-    <h3>{person.name}</h3>
+    <h3>
+      <PersonName name={person.name} />
+    </h3>
     {variant === 'faculty' && person.role && <p class="person-role">{person.role}</p>}
     {person.bio && <p class="person-bio">{person.bio}</p>}
     {person.year && (

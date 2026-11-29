@@ -48,6 +48,8 @@ export interface Person {
   role?: string;
   bio?: string;
   image?: string;
+  /** Square crop in original-image pixels; the source photo is kept intact. */
+  imageCrop?: { x: number; y: number; size: number; width: number; height: number };
   year?: number;
   interests?: string;
   links: PersonLink[];

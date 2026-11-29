@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHeading from '../components/PageHeading.astro';
+import PersonName from '../components/PersonName.astro';
 import PersonCard from '../components/PersonCard.astro';
 import { faculty, peopleGroups, alumniCohorts } from '../data/people';
 const hasAlumni = alumniCohorts.length > 0;
@@ -35,15 +36,14 @@ const hasAlumni = alumniCohorts.length > 0;
   {hasAlumni && (
     <section class="people-section alumni-section" id="alumni" aria-labelledby="alumni-heading">
       <h2 id="alumni-heading">Lab Alumni</h2>
-      <p class="alumni-intro">
-        Former members of the laboratory, ordered left to right and top to bottom.
-      </p>
       <div class="alumni-cohorts">
         {alumniCohorts.map((cohort) => (
           <section class="alumni-cohort">
             <ul class="alumni-roster">
               {cohort.members.map((name) => (
-                <li>{name}</li>
+                <li>
+                  <PersonName name={name} />
+                </li>
               ))}
             </ul>
           </section>
