@@ -38,7 +38,7 @@ npm test
 
 `date`用于排序，采用有来源依据的发表日期或arXiv首次公开日期；`year`保留正式题录年份。不要用平台收录日、文件下载日或预印本修订日代替首次公开日期。只有月份时保留`YYYY-MM`精度。
 
-每篇论文最多归入一个`topics`，可取`locomotion`、`navigation`、`manipulation`、`whole-body`、`control`。空数组表示仅在Publications显示。图片放在`public/images/`，填写真实`imageWidth`和`imageHeight`。`paper`、`pdf`、`video`、`supplement`、`code`、`project`为可选链接，尚未确定时省略；示例中的灰色资源标签不可点击。
+每篇论文最多归入一个`topics`，可取`locomotion`、`navigation`、`manipulation`、`whole-body`、`control`。空数组表示仅在Publications显示。论文图片放在`public/images/publications/`，填写真实`imageWidth`和`imageHeight`。Windows 本地预览、换图和推送前检查见 [paperreadme.md](paperreadme.md)。`paper`、`pdf`、`video`、`supplement`、`code`、`project`为可选链接，尚未确定时省略；示例中的灰色资源标签不可点击。
 
 People中的示例成员也应替换后再作为正式人员名单使用。
 
